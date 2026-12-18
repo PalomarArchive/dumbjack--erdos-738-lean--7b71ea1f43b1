@@ -1,0 +1,2 @@
+'Erdos738.deBruijnErdos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos738.erdos_738' depends on axioms: [propext, Classical.choice, Quot.sound]

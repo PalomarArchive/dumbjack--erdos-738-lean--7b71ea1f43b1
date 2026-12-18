@@ -1,0 +1,4 @@
+# Command: lake env leanchecker --fresh Erdos738Bridge
+# Toolchain: Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)
+# Elapsed: 87.909s, exit code: 0
+# Output: (empty - 0 bytes)

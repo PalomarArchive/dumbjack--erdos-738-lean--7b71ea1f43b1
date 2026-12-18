@@ -1,0 +1,86 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #738 (JSP-000606): de Bruijn–Erdős Compactness Bridge"
+  description: >-
+    Lean 4.36.0 bridge proving Erdős Problem #738 (every triangle-free simple graph
+    of infinite chromatic number contains every finite tree as an induced subgraph)
+    by combining the finite Gyárfás–Sumner conjecture (`GS.gyarfas_sumner` at k = 2)
+    from `RaphaelSteiner21/gyarfas-sumner` with a self-contained Tychonoff proof of
+    the classical de Bruijn–Erdős compactness theorem (1951). This repository
+    contributes only the compactness bridge and target statement alignment; it does
+    not claim authorship of `GS.gyarfas_sumner`.
+  authors:
+    - "Hong Haomiao"
+  responsible_maintainers:
+    - "Hong Haomiao"
+  license: Apache-2.0
+
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - "05C15"
+    - "05C05"
+    - "05C63"
+
+sources:
+  - title: "The Gyárfás–Sumner conjecture (Lean 4 certificate)"
+    authors:
+      - "Jędrzej Hodor"
+      - "Freddie Illingworth"
+      - "Piotr Micek"
+      - "Raphael Steiner"
+    type: other
+    id: "https://github.com/RaphaelSteiner21/gyarfas-sumner/tree/403d60e417e1c7c0c7c25b18bb2e7962ab4c2104"
+    relationship: background
+    note: >-
+      Palomar Registry PALOMAR-2026-12-16-000053 (v1), Apache-2.0. Imported as a Lake
+      dependency (`GS.gyarfas_sumner` in `Solution.lean`). Per upstream
+      `formalization.yaml` (as of 2026-12-18), all new proof ideas are attributed by
+      the authors to LLMs and the Lean proofs were generated with GPT-6 / OpenAI Codex;
+      the underlying source manuscript is currently unpublished/private while only the
+      Lean certificate is public.
+  - title: "A colour problem for infinite graphs and a problem in the theory of relations"
+    authors:
+      - "N. G. de Bruijn"
+      - "P. Erdős"
+    type: paper
+    location: "Indagationes Mathematicae 13 (1951), 371–373"
+    relationship: formalizes
+    note: "Compactness reduction formalized in `Erdos738.deBruijnErdos`."
+  - title: "Erdős Problem #738"
+    type: web discussion
+    id: "https://www.erdosproblems.com/738"
+    relationship: background
+  - title: "google-deepmind/formal-conjectures — FormalConjectures/ErdosProblems/738.lean"
+    type: other
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/7424cd74dc8cb7085662442e23285d9fbaa6d8d2/FormalConjectures/ErdosProblems/738.lean"
+    relationship: adapts
+    note: "Apache-2.0. Proposition body copied verbatim into `Erdos738.Target`."
+
+status:
+  scope: >-
+    Proves `Erdos738.deBruijnErdos` and `Erdos738.erdos_738 : Erdos738.Target`
+    for `V, W : Type` and `[Fintype W]`, matching `FormalConjectures/ErdosProblems/738.lean`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI-assisted Lean 4 bridge formalization, import pruning, and local multi-kernel
+        verification (`lake build --wfail`, `leanchecker --fresh`, `con-ron`, `nanoda_bin`).
+
+review:
+  status: author-verified
+  notes: >-
+    Verified locally on Lean 4.36.0 (Mathlib fc4f59e5, GyarfasSumner 403d60e4) on
+    2026-12-18: native `lake build` passed (2746 jobs, 0 errors/warnings),
+    `-DrelaxedAutoImplicit=false` passed, `leanchecker --fresh Erdos738Bridge` passed
+    (87.909s, exit 0), `con-ron --verified --jobs=4` accepted 16313 declarations
+    (4.885s, exit 0), and `nanoda_bin 0.4.17` checked 17418 declarations with 0
+    typechecker errors (4.816s, exit 0; 1 harmless pretty-printer error:
+    "Unable to print axioms").

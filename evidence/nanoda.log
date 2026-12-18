@@ -1,0 +1,6 @@
+# Command: nanoda_bin <config.json> (nanoda_bin 0.4.17)
+# Config: permitted_axioms=[propext, Classical.choice, Quot.sound], unpermitted_axiom_hard_error=true, nat_extension=true, string_extension=true, print_success_message=true
+# Elapsed: 4.816s, exit code: 0
+Checked 17418 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]

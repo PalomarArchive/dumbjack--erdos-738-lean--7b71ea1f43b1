@@ -1,0 +1,19 @@
+name = "Erdos738Bridge"
+version = "0.1.0"
+defaultTargets = ["Targets", "Erdos738Bridge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "GyarfasSumner"
+git = "https://github.com/RaphaelSteiner21/gyarfas-sumner.git"
+rev = "403d60e417e1c7c0c7c25b18bb2e7962ab4c2104"
+
+[[lean_lib]]
+name = "Targets"
+
+[[lean_lib]]
+name = "Erdos738Bridge"

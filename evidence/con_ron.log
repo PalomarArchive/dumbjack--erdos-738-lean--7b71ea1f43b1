@@ -1,0 +1,5 @@
+# Export: leanexport Erdos738Bridge -- Erdos738.erdos_738 (lean4export 3.1.0, format 3.1.0, 4.485s, 129M, 2542806 lines)
+# Command: con-ron --verified --jobs=4 <export.ndjson>
+# Elapsed: 4.885s, exit code: 0
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 16313 declarations (--verified)
