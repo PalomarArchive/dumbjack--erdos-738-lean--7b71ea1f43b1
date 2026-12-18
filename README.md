@@ -79,3 +79,17 @@ Or run `./reproduce.sh` (which also runs `lean -DrelaxedAutoImplicit=false`, `sc
 ## License
 
 Licensed under the Apache License, Version 2.0. See `LICENSE`.
+
+## Palomar verification
+
+Comparator checks both theorems in `Erdos738Bridge` against a separate
+Mathlib-only specification in `Erdos738Challenge.lean`. Its two intentional
+`sorry` placeholders belong solely to the specification. Neither is imported
+by the proof. The verification logs above describe the original proof commit
+`7ccd8d5`.
+
+To see why the reduction works, fix a finite tree missing from the graph.
+Every finite induced subgraph is triangle-free and still omits that tree.
+The finite Gyárfás–Sumner theorem therefore gives a single color bound for
+all these subgraphs. Compactness gives a coloring of the entire graph with
+that same bound, contradicting infinite chromatic number.

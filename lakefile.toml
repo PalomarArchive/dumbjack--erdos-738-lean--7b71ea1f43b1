@@ -17,3 +17,6 @@ name = "Targets"
 
 [[lean_lib]]
 name = "Erdos738Bridge"
+
+[[lean_lib]]
+name = "Erdos738Challenge"

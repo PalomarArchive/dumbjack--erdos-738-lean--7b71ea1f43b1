@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Erdos738Challenge",
+  "solution_module": "Erdos738Bridge",
+  "theorem_names": ["Erdos738.erdos_738", "Erdos738.deBruijnErdos"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
